@@ -1,8 +1,9 @@
 {
   "framework": "agentic-sdlc",
-  "framework_version": "2.1.0",
+  "framework_version": "2.2.0",
   "project_type": "existing",
   "stacks": ["stack-bash"],
+  "ci": "none",
   "installed_at": "2026-11-13T03:30:04Z",
-  "updated_at": "2026-11-13T03:30:04Z"
+  "updated_at": "2026-12-25T15:11:44Z"
 }

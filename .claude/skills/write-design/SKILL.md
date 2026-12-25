@@ -26,6 +26,7 @@ The same rules apply as for the PRD: create v1.0, edit drafts in place, and copy
 - **Security:** authentication and authorization per endpoint, input validation, handling of personal data, secrets management.
 - **Non-functional REQs:** describe how each one is met and how it will be tested.
 - **Testing strategy:** for each REQ, say which levels (unit, integration, E2E) cover which acceptance criteria. The developer follows this.
+- **AI REQs** (`AGENTS.md` §11): complete the design's §14, and write the eval plan and safety checklist with the `ai-standards` skill. The model choice is an ADR.
 - **Existing projects:** reuse the existing patterns. Any new pattern or dependency needs an ADR.
 - **Ask** (`AGENTS.md` §6) before choosing anything with cost, vendor, data-retention, security or UX impact. Present options with trade-offs in the question. Don't decide silently.
 
@@ -36,8 +37,9 @@ The same rules apply as for the PRD: create v1.0, edit drafts in place, and copy
 - [ ] Each significant decision has an ADR with the alternatives considered
 - [ ] The testing strategy maps every acceptance criterion to a test level
 - [ ] The test plan and the test-case files exist (`manage-tests` §1), with a positive and a failure case for every acceptance criterion
+- [ ] Every AI REQ has its AI design section, eval plan and safety checklist, with numeric thresholds
 - [ ] The traceability Design column links the design and contract versions, and the REQs are `In Design`
 - [ ] `docs/index.md` is updated, and `doc_created` or `doc_versioned` is logged
 
 ## 5. Recording approval (Gate B)
-Only when the human explicitly approves: set the design, contract and test plan to `Approved` (and the accepted ADRs to `Accepted`), set the covered REQs to `Ready` in traceability, update `docs/index.md`, and log `doc_approved` and `status_changed`.
+Only when the human explicitly approves: set the design, contract, test plan and eval plans to `Approved` (status line last) (and the accepted ADRs to `Accepted`), set the covered REQs to `Ready` in traceability, update `docs/index.md`, and log `doc_approved` and `status_changed`.

@@ -96,3 +96,4 @@
 {"ts":"2026-12-25T15:07:31Z","actor":"main","event":"status_changed","ref":"REQ-014","branch":"docs/PRD-v1.2","note":"","from":"In Design","to":"Ready"}
 {"ts":"2026-12-25T15:07:31Z","actor":"main","event":"status_changed","ref":"REQ-015","branch":"docs/PRD-v1.2","note":"","from":"In Design","to":"Ready"}
 {"ts":"2026-12-25T15:07:31Z","actor":"main","event":"status_changed","ref":"REQ-016","branch":"docs/PRD-v1.2","note":"","from":"In Design","to":"Ready"}
+{"ts":"2026-12-25T15:11:44Z","actor":"installer","event":"framework_upgraded","ref":".claude/sdlc.json","note":"agentic-sdlc 2.2.0, type existing, stacks stack-bash, ci none, created 6, updated 14"}

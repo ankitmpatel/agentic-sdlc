@@ -1,0 +1,103 @@
+# Tests and security scans for every pull request (REQ-016, ADR-002 of agentic-sdlc).
+# Installed once by agent-setup.sh --ci github and never overwritten: edit it freely.
+# It starts running when you push it. Private repositories may use paid Actions minutes.
+#
+# To update a scanner: change its version and SHA-256 from the project's release page.
+# Accepting a finding: .gitleaksignore, osv-scanner.toml or .semgrepignore, with the reason in the PR.
+name: SDLC checks
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: hashFiles('package.json') != ''
+        with:
+          node-version: lts/*
+      - name: Run tests
+        # Default for Node projects. For any other stack, replace it with the
+        # commands from .claude/skills/stack-*/SKILL.md.
+        run: |
+          if [ -f package.json ]; then
+            npm ci
+            npm run lint --if-present
+            npm test
+          else
+            echo "::error::No test command configured. Edit the 'Run tests' step in .github/workflows/sdlc.yml."
+            exit 1
+          fi
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Scan files for secrets (Gitleaks)
+        # Scans the current files. To scan the history too, check out with
+        # fetch-depth: 0 and add: "$RUNNER_TEMP/gitleaks" git . --redact
+        # A secret that was ever pushed must be revoked, not just deleted.
+        env:
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/gitleaks.tar.gz" "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "$SHA256  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" dir . --redact --verbose
+
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Scan dependencies for known vulnerabilities (OSV-Scanner)
+        env:
+          VERSION: 2.8.1
+          SHA256: 57f5f728d1d2e5fe74c38e9e900d3ce707316b206360cfc3a798eb997d183b1f
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/osv-scanner" "https://github.com/google/osv-scanner/releases/download/v${VERSION}/osv-scanner_linux_amd64"
+          echo "$SHA256  $RUNNER_TEMP/osv-scanner" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/osv-scanner"
+          code=0
+          "$RUNNER_TEMP/osv-scanner" scan source -r . || code=$?
+          if [ "$code" -eq 128 ]; then
+            echo "::notice::No dependency files found, so there was nothing to scan."
+            exit 0
+          fi
+          exit "$code"
+
+  static-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Static analysis (Semgrep CE)
+        run: pipx run --spec semgrep==1.190.0 semgrep scan --config p/default --metrics=off --error
+
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Run AI evals if the project has approved AI requirements
+        # Add your model provider's key as a repository secret and pass it here with env:.
+        # GitHub doesn't give secrets to pull requests from forks.
+        run: |
+          detect=.claude/skills/ai-standards/has-ai-reqs.sh
+          if [ ! -f "$detect" ]; then
+            echo "::error::$detect is missing. Commit the .claude folder."
+            exit 1
+          fi
+          if ! bash "$detect"; then
+            exit 0
+          fi
+          if [ ! -f evals/run.sh ]; then
+            echo "::error::There are approved AI requirements but no evals/run.sh. See .claude/skills/ai-standards/SKILL.md."
+            exit 1
+          fi
+          bash evals/run.sh

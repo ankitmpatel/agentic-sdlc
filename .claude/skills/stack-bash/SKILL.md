@@ -19,6 +19,7 @@ templates/AGENTS.core.md       # + AGENTS.brownfield.md → target AGENTS.md
 templates/framework/claude/    # → target .claude/ (always upgraded, with backup)
 templates/brownfield/          # extra framework + project files for existing projects
 templates/project/             # → target root (created only when missing)
+templates/ci/github/           # → .github/workflows/ (only with --ci github)
 tests/setup.test.sh            # scenario tests in temp folders
 ```
 
