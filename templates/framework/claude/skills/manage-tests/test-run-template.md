@@ -25,6 +25,12 @@ exit_criteria: Met | Not met
 
 Totals: <n> pass · <n> fail · <n> skipped · <n> blocked · <n> not run
 
+## Eval results
+<!-- Only for AI REQs. Delete this section otherwise. -->
+| REQ | Eval cases | Metric | Model | Prompt version | Dataset version | Runs | Score (spread) | Threshold | Last accepted | Result |
+|---|---|---|---|---|---|---|---|---|---|---|
+| REQ-000 | EV-000.1 … | <accuracy> | <exact ID> | | | 3 | 0.93 (0.91–0.95) | ≥ 0.90 | 0.92, RUN-… | Pass |
+
 ## Failures
 ### Failure 1 — TC-000.2 <title>
 - **Test:** `<file> › <test name>`

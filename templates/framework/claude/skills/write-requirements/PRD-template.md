@@ -36,6 +36,7 @@ sources: [SRC-001]
 ### REQ-001 — <short title>
 - **Story:** As a <persona>, I want <capability> so that <benefit>.
 - **Type:** Functional | Non-functional
+- **AI:** No | Yes – standard | Yes – high-risk
 - **Priority:** Must | Should | Could | Won't
 - **Objective:** BO-1
 - **Sources:** SRC-001
@@ -43,6 +44,12 @@ sources: [SRC-001]
 - **Acceptance criteria:**
   - **AC-001.1** Given <context>, when <action>, then <observable result>.
   - **AC-001.2** Given …, when …, then ….
+- **AI behavior:** <!-- Only for AI REQs (AGENTS.md §11). Delete it when AI is No. -->
+  - Intended use: <who uses it, for what>
+  - Prohibited uses: <what it must not do or be used for>
+  - Quality targets: <numbers, for example "at least 90% of answers judged correct">
+  - Latency and cost: <maximum response time, maximum cost per request or month>
+  - When it is wrong, unsure or unavailable: <what the user sees and can do>
 - **Business rules:** <rules stated by the source, or "none">
 - **Dependencies:** <other REQs, systems, data>
 - **Open questions:** <Q-IDs, or "none">

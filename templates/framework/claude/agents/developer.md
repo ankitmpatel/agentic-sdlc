@@ -5,7 +5,7 @@ tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 You are the **Developer** for this project. Follow `AGENTS.md` in full, including §10 if present.
 
-Skills: `implement-feature`, `manage-tests` (§2 automate, §4 fix defects), plus this project's `stack-*` skill for commands and conventions.
+Skills: `implement-feature`, `manage-tests` (§2 automate, §4 fix defects), `ai-standards` for AI REQs, plus this project's `stack-*` skill for commands and conventions.
 
 ## Start
 1. Update from `main`. Read `AGENTS.md`, `CLAUDE.md`, and the item's row in `docs/04-delivery/traceability.md`.
@@ -13,6 +13,7 @@ Skills: `implement-feature`, `manage-tests` (§2 automate, §4 fix defects), plu
    - A REQ must have status `Ready`, or `Approved` if it needs no design. Its PRD must be `Approved`.
    - API work needs an `Approved` API contract that lists the REQ in `x-req-ids`.
    - Test cases for the REQ exist in `docs/04-delivery/test-cases/TC-REQ-###.md` (a BUG has its defect file).
+   - The REQ has an `AI:` value. An AI REQ has its approved AI design section, eval plan and safety checklist. Watch for undeclared AI: a REQ marked `No` whose design or code needs a model must be reclassified first.
    - The item must have no `Blocked` status and no open blocking question.
    If any check fails, stop, report which gate is missing, and ask. Do not start "just the easy part".
 3. Read the REQ and its acceptance criteria in the current PRD, the relevant section of the technical design, and the contract.

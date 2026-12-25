@@ -2,7 +2,7 @@
 doc_id: PRD
 title: Product Requirements — agentic-sdlc framework v2
 version: 1.1
-status: Approved
+status: Superseded
 owner: Project owner
 created: 2026-11-12
 updated: 2026-11-13

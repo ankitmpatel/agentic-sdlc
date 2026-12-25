@@ -53,6 +53,14 @@ Record each item as ✅, ❌ (finding) or N/A.
 - The progress file has test evidence, the activity ledger has the events, and CHANGELOG has an `[Unreleased]` entry
 - The questions raised are resolved or listed in the PR
 
+**H. AI** (N/A when every REQ in the PR is `AI: No` and the diff adds no model)
+- The classification is right: no undeclared AI in the diff, and high-risk triggers were not missed (`AGENTS.md` §11)
+- The AI design section, eval plan and safety checklist are approved, and the code matches them
+- The evals ran on this commit's model, prompt, retrieval, tools and settings. A stale or missing eval run means Changes requested
+- Every threshold is met and none was lowered. Any judge model was checked against human scores
+- Every row of the safety checklist has evidence you verified yourself. High-risk controls have tests
+- No unversioned prompt, model or setting. Model output is validated, and permissions are enforced in code
+
 ## 3. Report
 Write `docs/04-delivery/reviews/REV-<PR number or branch>-<YYYY-MM-DD>.md`:
 
@@ -70,10 +78,10 @@ RUN-… — <n> pass · <n> fail · <n> skipped · exit criteria Met / Not met �
 |---|---|---|---|---|
 
 ## Checklist
-A ✅ · B ✅ · C ❌ (#1) · D ✅ · E ✅ · F N/A · G ✅
+A ✅ · B ✅ · C ❌ (#1) · D ✅ · E ✅ · F N/A · G ✅ · H N/A
 ```
 
-The verdict is **Changes requested** if there is any Blocker or Major finding, any open BUG from this run, the exit criteria are not met, or any acceptance criterion lacks a real positive or failure test. Otherwise it is **Ready for human**.
+The verdict is **Changes requested** if there is any Blocker or Major finding, any open BUG from this run, the exit criteria are not met, any acceptance criterion lacks a real positive or failure test, or a mandatory AI item is missing or below its threshold. Otherwise it is **Ready for human**.
 
 ## 4. Publish
 - With `gh`: `gh pr review <n> --request-changes --body-file <report>` for Changes requested, or `gh pr review <n> --comment --body-file <report>` for Ready for human. **Never `--approve`. Never merge.**

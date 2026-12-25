@@ -26,6 +26,7 @@ The BRD changes rarely. Update it only when business goals, stakeholders, scope 
 ## 3. Writing rules
 - **One REQ is one testable behavior.** Split anything with "and" in its capability.
 - Every REQ has: a story, a type (`Functional` or `Non-functional`), a MoSCoW priority, a business objective (`BO-#` from the BRD), its sources (`SRC-###`, or `CR-###`), a status, and at least one acceptance criterion.
+- **Classify every REQ** with an `AI:` value (`AGENTS.md` §11). For an AI REQ, fill in the AI behavior block. If a source says "smart", "automatic", "suggest" or "detect", ask whether a model is meant. Never assume.
 - Acceptance criteria use **Given / When / Then**, are numbered `AC-<req>.<n>` (for example `AC-004.2`), and are verifiable by a test. Use concrete numbers: "within 2 s at 100 concurrent users", not "fast".
 - Use the source's language for business rules. Do not add features, limits or rules that no source states. If one is needed, ask.
 - Write no solution design in the PRD (no tables, endpoints or frameworks). That belongs in `write-design`.
@@ -35,6 +36,7 @@ The BRD changes rarely. Update it only when business goals, stakeholders, scope 
 
 ## 4. Quality check before setting `In Review`
 - [ ] Every REQ has a source, type, priority, objective, status, and at least one Given/When/Then criterion
+- [ ] Every REQ has an `AI:` value, and every AI REQ has a complete AI behavior block
 - [ ] Every `TBD` has a Q-ID, and every blocking Q is listed in the PRD's open-questions section
 - [ ] Every source used is marked `Incorporated (PRD-vX.Y)` in `requirements/register.md`
 - [ ] No two REQs overlap or contradict each other
@@ -45,8 +47,8 @@ The BRD changes rarely. Update it only when business goals, stakeholders, scope 
 Then set `status: In Review` and log `doc_created` or `doc_versioned` plus `req_created` per new REQ.
 
 ## 5. Recording approval (Gate A)
-Only when the human explicitly approves:
-1. Set `status: Approved`, `approved_by`, `approved_on`. If this version supersedes an older one, set the older one to `Superseded`.
+Only when the human explicitly approves. If any REQ has no `AI:` value, stop and ask first.
+1. Set `approved_by`, `approved_on` and the revision row, then `status: Approved` last (a hook freezes the file). If this version supersedes an older one, set the older one to `Superseded`.
 2. In traceability, set every in-scope REQ from `Proposed` to `Approved`.
 3. Update `docs/index.md` and log `doc_approved` and `status_changed` events.
 4. Mark the related CRs `Implemented`.

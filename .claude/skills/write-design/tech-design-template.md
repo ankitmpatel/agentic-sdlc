@@ -76,3 +76,27 @@ Contract: `api-contract-v1.0.yaml`. Summary:
 ## 13. Risks and open questions
 | Item | Type (risk / Q-ID) | Mitigation / blocking |
 |---|---|---|
+
+## 14. AI design
+<!-- Required when a REQ is AI (AGENTS.md §11, ai-standards skill). Otherwise write "N/A: no AI REQs". Repeat per AI REQ if they differ. -->
+| Topic | Design |
+|---|---|
+| REQs and classification | <REQ-000, standard or high-risk> |
+| Model choice | <model and exact version, why, alternatives: ADR-000> |
+| Prompts | <files, versions, who may change them> |
+| Context and data sources | <what the model is given, how it is selected and limited> |
+| Tools and permissions | <each tool, the least access it needs, where that is enforced, which need human approval> |
+| Output validation | <schema or checks before output is used or shown> |
+| Fallback | <behavior on timeout, provider outage, rate limit, invalid output and refusal> |
+| Monitoring | <quality, cost, latency and safety signals; alerts; how users report bad output> |
+| Data sent to providers | <which data, which provider and region, retention, use for training> |
+| Cost and latency | <estimate against the PRD limits, spending cap> |
+
+**With retrieval (RAG), also:**
+| Topic | Design |
+|---|---|
+| Source ownership | <which sources, who owns them, who approves changes> |
+| Chunking and indexing | <chunk size, metadata, embedding model, index> |
+| Freshness | <how updates and deletions reach the index, maximum delay> |
+| Access control | <how each user's permissions are applied before content reaches the model> |
+| Grounding and citations | <how answers cite sources, and what happens when nothing relevant is found> |

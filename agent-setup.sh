@@ -4,15 +4,18 @@
 # ==========================================
 # Run from the root of the project you want to set up:
 #
-#   bash /path/to/agentic-sdlc/agent-setup.sh [--type new|existing] [--stack ...] [--remove-legacy]
+#   bash /path/to/agentic-sdlc/agent-setup.sh [--type new|existing] [--stack ...] [--ci ...] [--remove-legacy]
 #
-# Everything the framework needs is set up by this script: agents, skills, rules,
-# tracking files, folders, the stack skill and (for new projects) the scaffold.
+# Everything the framework needs is set up by this script: agents, skills, rules, AI
+# standards, the spec-protection hook, tracking files, folders, the stack skill, an
+# optional CI workflow and (for new projects) the scaffold. The AI standards are always
+# installed; they apply only to requirements classified as AI (DEC-005).
 #
-#   - Framework files (AGENTS.md, agents, core skills) are installed or upgraded.
+#   - Framework files (AGENTS.md, agents, core skills, hooks) are installed or upgraded.
 #     If your local copy differs, it is saved as <file>.bak-<timestamp> first.
 #   - Project files (tracking logs, registers, test records, settings, CLAUDE.md,
-#     stack skills) are created only when missing, so re-running never loses data.
+#     stack skills, CI workflow) are created only when missing, so re-running never
+#     loses data. Protections missing from your own settings.json are listed.
 #   - The install is recorded in .claude/sdlc.json and tracking/activity.jsonl.
 #   - The script never runs git and never changes GitHub settings (DEC-004).
 
@@ -53,6 +56,9 @@ Usage: bash agent-setup.sh [options]
   --stack VALUE         Stack skill to install: node-express | react | both | other
                         ("other" installs a blank stack-project template to fill in).
                         Asked interactively when no stack skill exists yet.
+  --ci VALUE            github: add .github/workflows/sdlc.yml (tests, secret, dependency
+                        and static scans, AI evals). none: don't. Re-runs reuse the
+                        recorded choice; without a terminal the default is none.
   --remove-legacy       Remove files from the previous framework version (otherwise
                         they are listed, or you are asked).
   -h, --help            Show this help
@@ -71,6 +77,7 @@ is_interactive() { [ -t 0 ]; }
 # ---------- arguments ----------
 PROJECT_TYPE=""
 STACK_CHOICE=""
+CI_CHOICE=""
 REMOVE_LEGACY=0
 while [ $# -gt 0 ]; do
     case "$1" in
@@ -90,6 +97,16 @@ while [ $# -gt 0 ]; do
             ;;
         --stack=*)
             STACK_CHOICE="${1#--stack=}"
+            shift
+            ;;
+        --ci)
+            [ $# -ge 2 ] || die "--ci needs a value: github or none"
+            CI_CHOICE="$2"
+            shift 2
+            ;;
+        --ci=*)
+            CI_CHOICE="${1#--ci=}"
+            [ -n "$CI_CHOICE" ] || die "--ci needs a value: github or none"
             shift
             ;;
         --remove-legacy)
@@ -122,6 +139,10 @@ stack_dirs() {
 if [ -n "$STACK_CHOICE" ]; then
     stack_dirs "$STACK_CHOICE" >/dev/null || die "Invalid --stack '$STACK_CHOICE'. Use node-express, react, both or other."
 fi
+case "$CI_CHOICE" in
+    ""|github|none) ;;
+    *) die "Invalid --ci '$CI_CHOICE'. Use github or none." ;;
+esac
 
 [ -d "$TEMPLATES" ] || die "Templates folder not found at $TEMPLATES. Run this script from a full clone of agentic-sdlc."
 FRAMEWORK_VERSION="$(tr -d '[:space:]' < "$TEMPLATES/VERSION")"
@@ -185,6 +206,22 @@ elif [ "$HAS_STACK_SKILL" -eq 0 ]; then
     fi
 fi
 
+# ---------- CI ----------
+if [ -z "$CI_CHOICE" ]; then
+    CI_CHOICE="$(record_field ci)"
+fi
+if [ -z "$CI_CHOICE" ]; then
+    CI_CHOICE="none"
+    if is_interactive; then
+        echo -e "\nAdd a GitHub Actions workflow with tests and security scans? It runs once you push it"
+        echo "and may use paid minutes in private repositories."
+        read -r -p "Add it? [y/N] " answer || true
+        case "$answer" in
+            y|Y|yes|YES) CI_CHOICE="github" ;;
+        esac
+    fi
+fi
+
 # ---------- helpers ----------
 
 # Template folders use "claude/" so Claude Code doesn't load them as this repo's
@@ -227,7 +264,7 @@ install_tree() {
 }
 
 # ---------- framework files (installed / upgraded) ----------
-echo -e "\n🧠 Framework files (AGENTS.md, agents, skills)..."
+echo -e "\n🧠 Framework files (AGENTS.md, agents, skills, hooks)..."
 
 AGENTS_TMP="$(mktemp)"
 trap 'rm -f "$AGENTS_TMP"' EXIT
@@ -255,6 +292,10 @@ fi
 for s in $STACKS; do
     install_file "$TEMPLATES/stacks/$s/SKILL.md" ".claude/skills/$s/SKILL.md" missing
 done
+
+if [ "$CI_CHOICE" = "github" ]; then
+    install_file "$TEMPLATES/ci/github/sdlc.yml" ".github/workflows/sdlc.yml" missing
+fi
 
 # ---------- files from the previous framework version ----------
 LEGACY=""
@@ -304,11 +345,12 @@ cat > "$RECORD" <<EOF
   "framework_version": "$FRAMEWORK_VERSION",
   "project_type": "$PROJECT_TYPE",
   "stacks": [$STACK_JSON],
+  "ci": "$CI_CHOICE",
   "installed_at": "$INSTALLED_AT",
   "updated_at": "$NOW"
 }
 EOF
-echo "{\"ts\":\"$NOW\",\"actor\":\"installer\",\"event\":\"$EVENT\",\"ref\":\"$RECORD\",\"note\":\"agentic-sdlc $FRAMEWORK_VERSION, type $PROJECT_TYPE, stacks ${STACK_LIST:-none}, created $CREATED, updated $UPDATED\"}" >> "$LEDGER"
+echo "{\"ts\":\"$NOW\",\"actor\":\"installer\",\"event\":\"$EVENT\",\"ref\":\"$RECORD\",\"note\":\"agentic-sdlc $FRAMEWORK_VERSION, type $PROJECT_TYPE, stacks ${STACK_LIST:-none}, ci $CI_CHOICE, created $CREATED, updated $UPDATED\"}" >> "$LEDGER"
 echo "   • recorded in $RECORD and $LEDGER ($EVENT)"
 
 # ---------- checks ----------
@@ -317,9 +359,23 @@ if ! grep -q "AGENTS.md" CLAUDE.md 2>/dev/null; then
     WARNINGS="$WARNINGS\n - CLAUDE.md does not reference AGENTS.md. Add the line '@AGENTS.md' to the top so Claude loads the rules."
 fi
 
+# Your settings.json is never edited, so list what the template has and yours doesn't.
+MISSING=""
+while IFS= read -r rule; do
+    if ! grep -qF -- "\"$rule\"" .claude/settings.json; then
+        MISSING="$MISSING\n     $rule"
+    fi
+done < <(sed -nE 's/^ *"((Bash|Read)\(.*\))",?$/\1/p' "$TEMPLATES/project/claude/settings.json")
+if ! grep -q "protect-specs.sh" .claude/settings.json; then
+    MISSING="$MISSING\n     PreToolUse hook: .claude/hooks/protect-specs.sh (blocks edits to approved specs)"
+fi
+if [ -n "$MISSING" ]; then
+    WARNINGS="$WARNINGS\n - Missing protections in .claude/settings.json (your file was not changed):$MISSING\n   Copy them from $TEMPLATES/project/claude/settings.json"
+fi
+
 # ---------- summary ----------
 echo -e "\n${GREEN}✅ Agentic SDLC framework ${FRAMEWORK_VERSION} installed (${PROJECT_TYPE} project).${NC}"
-echo "   Created: $CREATED · Updated: $UPDATED · Kept existing: $KEPT · Stack: ${STACK_LIST:-none}"
+echo "   Created: $CREATED · Updated: $UPDATED · Kept existing: $KEPT · Stack: ${STACK_LIST:-none} · CI: $CI_CHOICE"
 if [ -n "$WARNINGS" ]; then
     echo -e "\n${YELLOW}⚠️  Check:${NC}$WARNINGS"
 fi
@@ -332,7 +388,11 @@ echo -e "${BLUE}Next steps${NC}"
 echo "1. Fill in the real commands in .claude/skills/stack-*/SKILL.md (in an existing project the onboarding agent can do it)."
 echo "2. Protect 'main' on GitHub (Settings → Branches) so only you can merge. This script never changes GitHub."
 echo "3. Keep the repository private if requirement sources contain personal data (raw emails and chats are committed)."
-echo "4. Commit the installed files on a branch (this script never runs git), start Claude Code here (run: claude), then:"
+echo "4. Consider Claude Code's sandbox (/sandbox) and give agents only non-production credentials: deny rules can be bypassed."
+if [ "$CI_CHOICE" = "github" ]; then
+    echo "   CI: .github/workflows/sdlc.yml starts running when you push it and may use paid minutes. Set its test command first."
+fi
+echo "5. Commit the installed files on a branch (this script never runs git), start Claude Code here (run: claude), then:"
 if [ "$PROJECT_TYPE" = "existing" ]; then
     echo "   'Use the onboarding agent to map this codebase.'"
     echo "   After you approve the onboarding docs, capture new requirements with the planner."

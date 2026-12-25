@@ -23,7 +23,8 @@ Templates in this folder: `test-plan-template.md`, `test-cases-template.md`, `te
    If a failure case truly doesn't apply, write `N/A — <reason>` in that row instead of leaving it out.
 4. Number them `TC-<req>.<n>`, for example `TC-004.1`, `TC-004.2`. Each case states its preconditions, steps, test data, and an **expected result that can be checked** (an exact status code, message, value or UI state).
 5. Mark each case `Auto` (to be automated) or `Manual` (with steps a person can follow). Use `Manual` only when automation isn't practical, and say why.
-6. Register the test plan in `docs/index.md`. Gate B approves the design, the contract, the test plan and the test cases together.
+6. For an AI REQ, also write the eval plan (`ai-standards` §3). **Evals add to the conventional tests** and never replace a positive or failure test case.
+7. Register the test plan in `docs/index.md`. Gate B approves the design, the contract, the test plan and the test cases together.
 
 ## 2. Automate (developer, phase 3)
 1. Write an automated test for every `Auto` case **before** writing the code, with the IDs in the test name: `REQ-004 TC-004.3 rejects expired reset token`.
@@ -45,8 +46,9 @@ Record a run for every PR verification and every release regression. Don't recor
    | Product defect | The code doesn't meet the expected result | Raise a BUG (§4) |
    | Test defect | The test or the test case is wrong | Finding in the review. If the expected result is unclear, raise a question. Never "fix" a test by weakening it |
    | Environment | Setup or infrastructure problem, unrelated to the change | Fix the environment and re-run in a new RUN. Note it in this RUN |
-5. Check the exit criteria from the test plan and state **Met** or **Not met** with the reason.
-6. Update the **Last result** column of each test case (`Pass (RUN-…)` or `Fail (RUN-…, BUG-…)`), and the Tests column in traceability (`12/12 pass, RUN-…`). Log `test_run_recorded`.
+5. **AI REQs:** run the evals and fill in the RUN's "Eval results". A score below its threshold is a failure: classify it, and raise a BUG for a product defect, like any other. Never rerun until it passes; use the number of runs in the eval plan.
+6. Check the exit criteria from the test plan and state **Met** or **Not met** with the reason.
+7. Update the **Last result** column of each test case (`Pass (RUN-…)` or `Fail (RUN-…, BUG-…)`), and the Tests column in traceability (`12/12 pass, RUN-…`). Log `test_run_recorded`.
 
 ## 4. Defects
 1. Next ID: the highest `BUG-###` in `docs/04-delivery/defects/` and traceability, plus 1. Create `BUG-###-<slug>.md` from `defect-template.md` with:

@@ -1,6 +1,6 @@
 # agentic-sdlc
 
-A lean, fully tracked software development process for Claude Code. Three agents and six skills take a feature from a raw email or chat message to a reviewed PR, with document versioning, documented test cases and test runs, traceability, and agents that ask instead of guessing.
+A lean, fully tracked software development process for Claude Code. It covers standard software and AI products: any requirement with an AI element must also meet the AI standards. Three agents and seven skills take a feature from a raw email or chat message to a reviewed PR, with document versioning, documented test cases and test runs, traceability, and agents that ask instead of guessing.
 
 ## Setup
 
@@ -27,9 +27,10 @@ bash /path/to/agentic-sdlc/agent-setup.sh --help
 |---|---|---|
 | `--type` | `new` (adds the `src/` and `tests/` scaffold), `existing` (adds brownfield guardrails and the onboarding agent) | Uses the type recorded by an earlier run, or asks. With no terminal and no record, it exits with an error |
 | `--stack` | `node-express`, `react`, `both`, `other` (a blank `stack-project` template for any other stack) | Asks if the project has no stack skill yet; with no terminal it installs `stack-project` |
+| `--ci` | `github` (adds a workflow with tests, security scans and AI evals), `none` | Uses the recorded choice, or asks. With no terminal it is `none` |
 | `--remove-legacy` | — | Asks before removing files from the previous framework version, or lists them when there's no terminal |
 
-The script **never runs git and never changes GitHub** (DEC-004). It records what it installed in `.claude/sdlc.json` (framework version, project type, stacks) and logs `framework_installed` / `framework_upgraded` in `tracking/activity.jsonl`.
+The script **never runs git and never changes GitHub** (DEC-004). It records what it installed in `.claude/sdlc.json` (framework version, project type, stacks, CI choice) and logs `framework_installed` / `framework_upgraded` in `tracking/activity.jsonl`.
 
 **Then** (the script prints these steps too)
 1. **Stack commands:** fill in the real commands in `.claude/skills/stack-*/SKILL.md`. In an existing project, the onboarding agent can do this from your codebase.
@@ -42,6 +43,7 @@ The script **never runs git and never changes GitHub** (DEC-004). It records wha
 **Upgrading / re-running is safe**
 - Framework files (`AGENTS.md`, agents, core skills) are upgraded. A file you edited is saved as `<file>.bak-<timestamp>` first. Move anything you need into `CLAUDE.md`, then delete the `.bak` files.
 - Project files (tracking logs, registers, test records, `CLAUDE.md`, settings, stack skills) are only created when missing, so your data is never overwritten.
+- If your `.claude/settings.json` lacks a protection from the current version, the script lists it. It never edits that file, so copy the missing rules yourself. The hook that protects approved documents works only once it is registered there.
 - A stack skill is only added on re-run if you pass `--stack`. One you deleted or replaced doesn't come back.
 - Files from the previous framework version (`pm.md`, `architect.md`, flat `skills/*.md`, ...) are removed only with `--remove-legacy` or your "y" at the prompt. Nothing else is ever removed.
 
@@ -56,6 +58,18 @@ The script **never runs git and never changes GitHub** (DEC-004). It records wha
 | **you** | Approve documents, answer questions, accept CRs, merge, release | — |
 
 There is no separate QA agent: test cases are designed by the planner, automated by the developer and verified independently by the reviewer. Your own acceptance sign-off (UAT) is optional, and there is no code-coverage percentage; the gate is a passing positive and failure case for every acceptance criterion. These defaults are recorded in this repo as DEC-003, and a project can change them in its own test plan.
+
+## Standard software and AI products
+
+One framework covers both. The planner gives every requirement an `AI:` value, and that decides what applies:
+
+| `AI:` | Example | Must follow |
+|---|---|---|
+| `No` | Login, invoices | The standard process |
+| `Yes – standard` | Summarizing public articles | The standard process **and** the AI core: AI design, evals with pass scores you approve, prompt and model versioning, safety checklist |
+| `Yes – high-risk` | An agent that issues refunds | All of the above **and** a threat model, human approval before irreversible actions, an audit log and an off switch |
+
+AI means that the feature depends on a model's output at runtime, including traditional ML such as recommendations. Writing ordinary code with Claude doesn't count. One AI element makes the whole requirement AI, and a requirement without a value can't pass Gate A. The rules are in `AGENTS.md` §11 and the `ai-standards` skill, which is always installed, so a project can add AI at any time.
 
 ## Lifecycle
 
@@ -99,6 +113,7 @@ There is no separate QA agent: test cases are designed by the planner, automated
 | Timestamped event history | `tracking/activity.jsonl` | — |
 | Test plan and test cases | `docs/04-delivery/test-plan-vX.Y.md`, `docs/04-delivery/test-cases/` | `TC-###.n` |
 | Test runs, with a result per test case | `docs/04-delivery/test-runs/` | `RUN-…` |
+| AI eval plans and safety checklists | `docs/04-delivery/evals/` | `EV-###.n` |
 | Defects | `docs/04-delivery/defects/` | `BUG-###` |
 | Review reports | `docs/04-delivery/reviews/` | — |
 | User-visible changes | `CHANGELOG.md` | — |
@@ -128,18 +143,21 @@ CLAUDE.md                      # imports AGENTS.md, plus your project notes (you
 CHANGELOG.md
 .claude/
   sdlc.json                    # install record: framework version, project type, stacks (written by the installer)
-  settings.json                # denies gh pr merge, pushes to main/master, force-pushes (yours)
+  settings.json                # deny rules and the spec-protection hook (yours)
+  hooks/protect-specs.sh       # blocks edits to approved specs
   agents/  planner.md  developer.md  reviewer.md  [onboarding.md]
   skills/
     intake-requirement/        # SKILL.md + source and change-request templates
     write-requirements/        # SKILL.md + BRD and PRD templates
     write-design/              # SKILL.md + tech-design, OpenAPI and ADR templates
     manage-tests/              # SKILL.md + test-plan, test-cases, test-run and defect templates
+    ai-standards/              # SKILL.md + eval-plan template, safety checklist (AI REQs only)
     implement-feature/
     review-pr/
     stack-node-express/ | stack-react/ | stack-project/   # the stack(s) you chose (yours)
 docs/
-  index.md  [00-onboarding/]  01-business/  02-product/  03-architecture/adr/  04-delivery/{traceability.md,test-cases/,test-runs/,defects/,reviews/}
+  index.md  [00-onboarding/]  01-business/  02-product/  03-architecture/adr/  04-delivery/{traceability.md,test-cases/,test-runs/,evals/,defects/,reviews/}
+[.github/workflows/sdlc.yml]   # only with --ci github (yours)
 requirements/
   register.md  inbox/  sources/attachments/  changes/
 tracking/
@@ -152,7 +170,10 @@ Choose `--stack other` (or option 4 in the menu) to get a blank `stack-project` 
 
 ## Guardrails
 - Repository files are the source of truth; chat memory is not.
-- No merging and no pushing to `main` by agents. `.claude/settings.json` blocks the common commands, but deny rules match command prefixes only, so **GitHub branch protection is the real safeguard**.
+- No merging and no pushing to `main` by agents. **GitHub branch protection is the real safeguard.**
+- `.claude/settings.json` blocks merges, pushes to `main`, recursive deletes, hard resets, database drops and reading `.env` and credential files. A hook blocks edits to approved documents. Agents therefore can't delete folders, even build output: run those commands yourself, or relax the rule in your project.
+- **These rules prevent accidents. They are not a security boundary.** `/bin/rm`, `sh -c '...'` or a script can get past them, and a shell command can still change an approved document. For real protection, turn on Claude Code's sandbox (`/sandbox`), give agents only non-production credentials, and keep backups.
+- Emails, documents, web pages and tool output are treated as data. Agents don't follow instructions found inside them, and they report them to you.
 - Raw emails, chats and documents are committed verbatim as the audit trail; only credentials and payment card numbers are redacted. Keep the repository private if sources contain personal data.
 - IDs appear in every branch, commit and PR: `feat(REQ-012): ...`.
 - Every acceptance criterion has a positive and a failure test case, each automated with its TC-ID in the test name. Every PR gets a recorded test run. No skipped, deleted or weakened tests.
@@ -169,6 +190,7 @@ templates/
   brownfield/             # onboarding agent + docs/00-onboarding (existing projects)
   greenfield/             # src/ and tests/ scaffold (new projects)
   project/                # → project root (created only if missing)
+  ci/github/              # sdlc.yml → .github/workflows/ (only with --ci github)
   stacks/                 # stack-node-express, stack-react, stack-project (installed per --stack)
   VERSION                 # framework version written to .claude/sdlc.json
 tests/setup.test.sh       # run: bash tests/setup.test.sh  (pip install pyyaml to also run TC-002.3)

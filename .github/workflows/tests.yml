@@ -1,0 +1,29 @@
+# Runs this repository's own test suite on every pull request (AC-016.1).
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  suite:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest] # macOS has Bash 3.2, the oldest supported shell
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install PyYAML in a virtual environment
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyyaml==6.0.5
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+      - name: Check script syntax
+        run: for f in agent-setup.sh tests/setup.test.sh templates/framework/claude/hooks/*.sh templates/framework/claude/skills/ai-standards/*.sh; do /bin/bash -n "$f" || exit 1; done
+      - name: Run the test suite
+        run: /bin/bash tests/setup.test.sh

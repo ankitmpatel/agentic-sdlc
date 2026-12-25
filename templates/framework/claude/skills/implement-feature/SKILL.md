@@ -10,6 +10,7 @@ Use the project's `stack-*` skill for the actual commands and conventions.
 - [ ] The traceability row shows `Ready` (or `Approved` when the design says no technical design is needed). For a BUG, the row exists.
 - [ ] The REQ's PRD version is `Approved`. For API work, the contract version is `Approved` and lists the REQ in `x-req-ids`.
 - [ ] Test cases exist in `docs/04-delivery/test-cases/TC-REQ-###.md`, with positive and failure cases for every AC. A BUG has its defect file in `docs/04-delivery/defects/`.
+- [ ] The REQ has an `AI:` value. An AI REQ also has an approved AI design section, eval plan and safety checklist (`ai-standards` §1).
 - [ ] No open blocking question references the item.
 
 If a check fails, report the missing gate and ask. Do not start.
@@ -31,12 +32,14 @@ If a check fails, report the missing gate and ask. Do not start.
 - If the contract or design turns out to be wrong or incomplete, **stop**. Raise a question or tell the planner a CR is needed. Do not change the contract or quietly work around it.
 - Existing projects: follow `AGENTS.md` §10. Add new files, and touch existing files only to wire things up. Add characterization tests before changing an existing file.
 - Give interactive UI elements a `data-testid`, and keep them accessible (labels, roles, keyboard support).
+- **AI REQs:** follow `ai-standards` §2, build `evals/run.sh` and its dataset from the eval plan, and add evidence to the safety checklist. If you find you need a model in a REQ marked `No`, stop (`ai-standards` §5).
 - No secrets in code. Read configuration from the environment.
 
 ## 5. Verify
 1. Run the **full** relevant suites: unit, integration, E2E, lint, and type-check, using the stack skill's commands.
 2. Record each command and its result (pass/fail counts) in the progress file's "Test evidence" table, and log `tests_run`.
-3. If anything fails, fix the code, or ask if the test itself looks wrong. Never skip, weaken or delete a test to make it pass.
+3. For AI REQs, run the evals and record the scores next to their thresholds.
+4. If anything fails, fix the code, or ask if the test itself looks wrong. Never skip, weaken or delete a test to make it pass.
 
 ## 6. Record
 1. **Traceability row:** Code (main files), Tests (test files), PR, and status `In Review`.
