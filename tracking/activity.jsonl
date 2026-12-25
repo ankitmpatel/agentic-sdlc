@@ -46,3 +46,53 @@
 {"ts":"2026-11-13T03:30:48Z","actor":"main","event":"tests_run","ref":"tests/setup.test.sh","branch":"feature/REQ-001-lean-sdlc-framework","note":"green: 61 pass, 0 fail, 1 skipped"}
 {"ts":"2026-11-13T03:30:48Z","actor":"main","event":"status_changed","ref":"REQ-009","from":"Approved","to":"In Review","branch":"feature/REQ-001-lean-sdlc-framework"}
 {"ts":"2026-11-13T03:31:52Z","actor":"main","event":"test_run_recorded","ref":"RUN-20261113-0331-REQ-009-branch","branch":"feature/REQ-001-lean-sdlc-framework","note":"53 pass, 0 fail, 1 skipped; exit criteria Met; commit de1ba2a"}
+{"ts":"2026-12-25T14:34:55Z","actor":"main","event":"task_started","ref":"docs/PRD-v1.2","branch":"docs/PRD-v1.2","note":""}
+{"ts":"2026-12-25T14:34:55Z","actor":"main","event":"source_captured","ref":"SRC-008","branch":"docs/PRD-v1.2","note":""}
+{"ts":"2026-12-25T14:34:55Z","actor":"main","event":"doc_versioned","ref":"docs/02-product/PRD-v1.2.md","from":"PRD-v1.1","to":"In Review","branch":"docs/PRD-v1.2","note":""}
+{"ts":"2026-12-25T14:34:55Z","actor":"main","event":"question_raised","ref":"Q-005","to":"Assumed","branch":"docs/PRD-v1.2","note":""}
+{"ts":"2026-12-25T14:34:55Z","actor":"main","event":"question_raised","ref":"Q-006","to":"Assumed","branch":"docs/PRD-v1.2","note":""}
+{"ts":"2026-12-25T14:34:55Z","actor":"main","event":"question_raised","ref":"Q-007","to":"Assumed","branch":"docs/PRD-v1.2","note":""}
+{"ts":"2026-12-25T14:34:55Z","actor":"main","event":"req_created","ref":"REQ-010","to":"Proposed","branch":"docs/PRD-v1.2","note":""}
+{"ts":"2026-12-25T14:34:55Z","actor":"main","event":"req_created","ref":"REQ-011","to":"Proposed","branch":"docs/PRD-v1.2","note":""}
+{"ts":"2026-12-25T14:34:55Z","actor":"main","event":"req_created","ref":"REQ-012","to":"Proposed","branch":"docs/PRD-v1.2","note":""}
+{"ts":"2026-12-25T14:34:55Z","actor":"main","event":"req_created","ref":"REQ-013","to":"Proposed","branch":"docs/PRD-v1.2","note":""}
+{"ts":"2026-12-25T14:34:55Z","actor":"main","event":"req_created","ref":"REQ-014","to":"Proposed","branch":"docs/PRD-v1.2","note":""}
+{"ts":"2026-12-25T14:34:55Z","actor":"main","event":"req_created","ref":"REQ-015","to":"Proposed","branch":"docs/PRD-v1.2","note":""}
+{"ts":"2026-12-25T14:34:55Z","actor":"main","event":"req_created","ref":"REQ-016","to":"Proposed","branch":"docs/PRD-v1.2","note":""}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"source_captured","ref":"SRC-009","branch":"docs/PRD-v1.2","note":""}
+{"ts":"2026-12-25T14:42:46Z","actor":"human","event":"doc_approved","ref":"docs/02-product/PRD-v1.2.md","branch":"docs/PRD-v1.2","note":"recorded by main via SRC-009","to":"Approved"}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"decision_recorded","ref":"DEC-005","branch":"docs/PRD-v1.2","note":""}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"question_answered","ref":"Q-005","branch":"docs/PRD-v1.2","note":"","to":"Answered"}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"question_answered","ref":"Q-006","branch":"docs/PRD-v1.2","note":"","to":"Answered"}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"question_answered","ref":"Q-007","branch":"docs/PRD-v1.2","note":"","to":"Answered"}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"status_changed","ref":"REQ-010","branch":"docs/PRD-v1.2","note":"","from":"Proposed","to":"Approved"}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"status_changed","ref":"REQ-010","branch":"docs/PRD-v1.2","note":"","from":"Approved","to":"In Design"}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"status_changed","ref":"REQ-011","branch":"docs/PRD-v1.2","note":"","from":"Proposed","to":"Approved"}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"status_changed","ref":"REQ-011","branch":"docs/PRD-v1.2","note":"","from":"Approved","to":"In Design"}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"status_changed","ref":"REQ-012","branch":"docs/PRD-v1.2","note":"","from":"Proposed","to":"Approved"}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"status_changed","ref":"REQ-012","branch":"docs/PRD-v1.2","note":"","from":"Approved","to":"In Design"}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"status_changed","ref":"REQ-013","branch":"docs/PRD-v1.2","note":"","from":"Proposed","to":"Approved"}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"status_changed","ref":"REQ-013","branch":"docs/PRD-v1.2","note":"","from":"Approved","to":"In Design"}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"status_changed","ref":"REQ-014","branch":"docs/PRD-v1.2","note":"","from":"Proposed","to":"Approved"}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"status_changed","ref":"REQ-014","branch":"docs/PRD-v1.2","note":"","from":"Approved","to":"In Design"}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"status_changed","ref":"REQ-015","branch":"docs/PRD-v1.2","note":"","from":"Proposed","to":"Approved"}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"status_changed","ref":"REQ-015","branch":"docs/PRD-v1.2","note":"","from":"Approved","to":"In Design"}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"status_changed","ref":"REQ-016","branch":"docs/PRD-v1.2","note":"","from":"Proposed","to":"Approved"}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"status_changed","ref":"REQ-016","branch":"docs/PRD-v1.2","note":"","from":"Approved","to":"In Design"}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"doc_created","ref":"docs/03-architecture/tech-design-v1.0.md","branch":"docs/PRD-v1.2","note":"","to":"In Review"}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"doc_created","ref":"ADR-001","branch":"docs/PRD-v1.2","note":""}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"doc_created","ref":"ADR-002","branch":"docs/PRD-v1.2","note":""}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"doc_versioned","ref":"docs/04-delivery/test-plan-v1.2.md","branch":"docs/PRD-v1.2","note":"","from":"test-plan-v1.1","to":"In Review"}
+{"ts":"2026-12-25T14:42:46Z","actor":"main","event":"doc_created","ref":"docs/04-delivery/test-cases/TC-REQ-010.md … TC-REQ-016.md","branch":"docs/PRD-v1.2","note":""}
+{"ts":"2026-12-25T15:07:31Z","actor":"main","event":"source_captured","ref":"SRC-010","branch":"docs/PRD-v1.2","note":""}
+{"ts":"2026-12-25T15:07:31Z","actor":"human","event":"doc_approved","ref":"docs/03-architecture/tech-design-v1.0.md","branch":"docs/PRD-v1.2","note":"recorded by main via SRC-010","to":"Approved"}
+{"ts":"2026-12-25T15:07:31Z","actor":"human","event":"doc_approved","ref":"ADR-001","branch":"docs/PRD-v1.2","note":"recorded by main via SRC-010","to":"Approved"}
+{"ts":"2026-12-25T15:07:31Z","actor":"human","event":"doc_approved","ref":"ADR-002","branch":"docs/PRD-v1.2","note":"recorded by main via SRC-010","to":"Approved"}
+{"ts":"2026-12-25T15:07:31Z","actor":"human","event":"doc_approved","ref":"docs/04-delivery/test-plan-v1.2.md","branch":"docs/PRD-v1.2","note":"recorded by main via SRC-010","to":"Approved"}
+{"ts":"2026-12-25T15:07:31Z","actor":"main","event":"status_changed","ref":"REQ-010","branch":"docs/PRD-v1.2","note":"","from":"In Design","to":"Ready"}
+{"ts":"2026-12-25T15:07:31Z","actor":"main","event":"status_changed","ref":"REQ-011","branch":"docs/PRD-v1.2","note":"","from":"In Design","to":"Ready"}
+{"ts":"2026-12-25T15:07:31Z","actor":"main","event":"status_changed","ref":"REQ-012","branch":"docs/PRD-v1.2","note":"","from":"In Design","to":"Ready"}
+{"ts":"2026-12-25T15:07:31Z","actor":"main","event":"status_changed","ref":"REQ-013","branch":"docs/PRD-v1.2","note":"","from":"In Design","to":"Ready"}
+{"ts":"2026-12-25T15:07:31Z","actor":"main","event":"status_changed","ref":"REQ-014","branch":"docs/PRD-v1.2","note":"","from":"In Design","to":"Ready"}
+{"ts":"2026-12-25T15:07:31Z","actor":"main","event":"status_changed","ref":"REQ-015","branch":"docs/PRD-v1.2","note":"","from":"In Design","to":"Ready"}
+{"ts":"2026-12-25T15:07:31Z","actor":"main","event":"status_changed","ref":"REQ-016","branch":"docs/PRD-v1.2","note":"","from":"In Design","to":"Ready"}

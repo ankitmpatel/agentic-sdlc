@@ -68,3 +68,39 @@ Status: `Open` (waiting for an answer) · `Assumed` (work continued on the state
 - **Assumption (if Assumed):** Option 1. A project can still add a percentage in its own test plan.
 - **Answer:** Option 1. No coverage percentage; requirement coverage (positive + failure case per AC, all passing) is the gate. Projects may add a percentage in their own test plan (for now).
 - **Answered by / on / via:** Project owner / 2026-11-13 / chat SRC-005
+
+## Q-005 — What counts as AI?
+- **Raised:** 2026-12-25 by main session (Claude)
+- **Related:** REQ-010, SRC-008
+- **Blocking:** No
+- **Status:** Answered
+- **Question:** Which kinds of AI must follow the AI standards?
+- **Context:** This definition is the trigger for every AI rule. Too narrow lets AI features slip through; too broad adds work to ordinary features.
+- **Options:** 1. Any feature whose runtime behavior depends on a model's output: LLMs, RAG, agents, generated media, and traditional ML such as recommendations or fraud scores (recommended) 2. Generative AI only: LLMs, RAG, agents, generated media
+- **Assumption (if Assumed):** Option 1. Using AI agents to write ordinary code does not count.
+- **Answer:** Option 1. Traditional ML is included (DEC-005).
+- **Answered by / on / via:** Project owner / 2026-12-25 / chat SRC-009
+
+## Q-006 — How should CI and security scans ship?
+- **Raised:** 2026-12-25 by main session (Claude)
+- **Related:** REQ-016, DEC-004, SRC-008
+- **Blocking:** No
+- **Status:** Answered
+- **Question:** Should the installer add a CI workflow to target projects?
+- **Context:** DEC-004 says the installer runs no git commands and changes no GitHub settings. A workflow file is only a local file, but it starts running, and may use paid CI minutes, once it is pushed.
+- **Options:** 1. Opt-in: ask, or `--ci github` (recommended) 2. Always install it 3. Documentation only, no workflow file
+- **Assumption (if Assumed):** Option 1.
+- **Answer:** Option 1. Opt-in (DEC-005).
+- **Answered by / on / via:** Project owner / 2026-12-25 / chat SRC-009
+
+## Q-007 — One AI standard, or extra controls for high-risk AI?
+- **Raised:** 2026-12-25 by main session (Claude)
+- **Related:** REQ-010, REQ-013, SRC-008
+- **Blocking:** No
+- **Status:** Answered
+- **Question:** Should every AI feature follow the same standard, or should high-risk ones have extra controls?
+- **Context:** An internal text summarizer and an agent that can issue refunds carry very different risks.
+- **Options:** 1. A mandatory core for all AI, plus extra controls for high-risk AI (recommended) 2. The same full standard for all AI
+- **Assumption (if Assumed):** Option 1. No AI feature is exempt from the core.
+- **Answer:** Option 1. Mandatory core plus extra controls for high-risk AI (DEC-005).
+- **Answered by / on / via:** Project owner / 2026-12-25 / chat SRC-009

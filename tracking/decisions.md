@@ -49,3 +49,12 @@ Product, scope, priority and process decisions. Architecture decisions go in `do
 - **Decision:** `agent-setup.sh` runs no git commands (no init, branch or commit) and makes no GitHub changes. It prints reminders to commit the installed files on a branch and to protect `main`.
 - **Consequences:** You commit the installed files yourself. Branch protection stays a manual GitHub setting.
 - **Supersedes:** none
+
+## DEC-005 — One framework, mandatory AI standards per requirement
+- **Date:** 2026-12-25
+- **Decided by:** Project owner
+- **Related:** SRC-008, SRC-009, Q-005, Q-006, Q-007, REQ-010 … REQ-016
+- **Context:** The framework covered standard software only. The owner wants it to cover AI products too, with standards that any AI element must follow.
+- **Decision:** (1) AI means any runtime behavior that depends on a model's output, including traditional ML. (2) Every AI REQ follows a mandatory core, and high-risk AI has extra controls. (3) The CI and security-scan workflow is opt-in.
+- **Consequences:** Classification happens per REQ, not per project. The installer always installs the AI standards; they apply only to REQs classified as AI.
+- **Supersedes:** none
