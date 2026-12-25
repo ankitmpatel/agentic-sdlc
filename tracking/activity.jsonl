@@ -97,3 +97,14 @@
 {"ts":"2026-12-25T15:07:31Z","actor":"main","event":"status_changed","ref":"REQ-015","branch":"docs/PRD-v1.2","note":"","from":"In Design","to":"Ready"}
 {"ts":"2026-12-25T15:07:31Z","actor":"main","event":"status_changed","ref":"REQ-016","branch":"docs/PRD-v1.2","note":"","from":"In Design","to":"Ready"}
 {"ts":"2026-12-25T15:11:44Z","actor":"installer","event":"framework_upgraded","ref":".claude/sdlc.json","note":"agentic-sdlc 2.2.0, type existing, stacks stack-bash, ci none, created 6, updated 14"}
+{"ts":"2026-12-25T15:14:58Z","actor":"main","event":"task_started","ref":"REQ-010 … REQ-016","branch":"feature/REQ-010-ai-standards","note":"recorded at the end of the task"}
+{"ts":"2026-12-25T15:14:58Z","actor":"main","event":"tests_run","ref":"tests/setup.test.sh","branch":"feature/REQ-010-ai-standards","note":"red before code: 62 pass, 76 fail, 2 skipped"}
+{"ts":"2026-12-25T15:14:58Z","actor":"main","event":"tests_run","ref":"tests/setup.test.sh","branch":"feature/REQ-010-ai-standards","note":"green: 140 pass, 0 fail, 0 skipped"}
+{"ts":"2026-12-25T15:14:58Z","actor":"main","event":"test_run_recorded","ref":"RUN-20261225-1514-REQ-010-branch","branch":"feature/REQ-010-ai-standards","note":"8 manual cases not run; exit criteria Not met; commit 6ac0e03"}
+{"ts":"2026-12-25T15:14:58Z","actor":"main","event":"status_changed","ref":"REQ-010","branch":"feature/REQ-010-ai-standards","note":"","from":"Ready","to":"In Review"}
+{"ts":"2026-12-25T15:14:58Z","actor":"main","event":"status_changed","ref":"REQ-011","branch":"feature/REQ-010-ai-standards","note":"","from":"Ready","to":"In Review"}
+{"ts":"2026-12-25T15:14:58Z","actor":"main","event":"status_changed","ref":"REQ-012","branch":"feature/REQ-010-ai-standards","note":"","from":"Ready","to":"In Review"}
+{"ts":"2026-12-25T15:14:58Z","actor":"main","event":"status_changed","ref":"REQ-013","branch":"feature/REQ-010-ai-standards","note":"","from":"Ready","to":"In Review"}
+{"ts":"2026-12-25T15:14:58Z","actor":"main","event":"status_changed","ref":"REQ-014","branch":"feature/REQ-010-ai-standards","note":"","from":"Ready","to":"In Review"}
+{"ts":"2026-12-25T15:14:58Z","actor":"main","event":"status_changed","ref":"REQ-015","branch":"feature/REQ-010-ai-standards","note":"","from":"Ready","to":"In Review"}
+{"ts":"2026-12-25T15:14:58Z","actor":"main","event":"status_changed","ref":"REQ-016","branch":"feature/REQ-010-ai-standards","note":"","from":"Ready","to":"In Review"}
